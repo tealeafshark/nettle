@@ -50,5 +50,5 @@ modules:
       - type: git
         url: https://github.com/tealeafshark/nettle.git
         tag: v0.1.0
-        commit: REPLACE_WITH_V0_1_0_SHA
+        commit: 8112205242f97c9fcb7306f612368e79679d550e
       - cargo-sources.json
