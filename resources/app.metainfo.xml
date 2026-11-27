@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.tealeafshark.Nettle</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Nettle</name>
+  <summary>Frosted native COSMIC screen recorder and visual timeline editor</summary>
+  <developer id="io.github.tealeafshark">
+    <name>TeaLeafShark</name>
+  </developer>
+  <description>
+    <p>
+      Nettle is a fast, native COSMIC desktop screen recorder and non-destructive timeline video editor
+      built in Rust with libcosmic, Wayland XDG ScreenCast Portal, PipeWire, GStreamer, and FFmpeg.
+    </p>
+    <ul>
+      <li>Capture Full Screen, a Single App Window, or a Cropped Area directly over Wayland and PipeWire.</li>
+      <li>Record System Audio and Microphone on independent audio tracks for clean post-capture mixing.</li>
+      <li>Switch seamlessly into Edit Mode with a visual timeline showing video thumbnails and audio waveforms.</li>
+      <li>Slice clips at the playhead, trim time ranges, spatially crop video, unlink audio from video, and drag cut sections freely.</li>
+      <li>Export directly to MP4, WebM, MKV, or Animated GIF with live progress tracking.</li>
+    </ul>
+  </description>
+  <branding>
+    <color type="primary" scheme_preference="light">#bbf7d0</color>
+    <color type="primary" scheme_preference="dark">#14532d</color>
+  </branding>
+  <url type="homepage">https://github.com/tealeafshark/nettle</url>
+  <url type="bugtracker">https://github.com/tealeafshark/nettle/issues</url>
+  <url type="vcs-browser">https://github.com/tealeafshark/nettle</url>
+  <launchable type="desktop-id">io.github.tealeafshark.Nettle.desktop</launchable>
+  <provides>
+    <id>com.system76.CosmicApplication</id>
+    <binary>nettle</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">640</display_length>
+  </requires>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Recorder</category>
+  </categories>
+  <keywords>
+    <keyword>COSMIC</keyword>
+    <keyword>Screen Recorder</keyword>
+    <keyword>Video Editor</keyword>
+    <keyword>Timeline</keyword>
+    <keyword>PipeWire</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2026-11-27">
+      <description>
+        <p>Initial release of Nettle for the COSMIC desktop.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1" />
+</component>

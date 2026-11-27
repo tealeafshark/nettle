@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Nettle
+Comment=Frosted native COSMIC screen recorder and visual timeline editor
+Type=Application
+Icon=io.github.tealeafshark.Nettle
+Exec=nettle %F
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Video;Recorder;AudioVideoEditing;
+Keywords=screen;recorder;video;editor;timeline;wayland;pipewire;COSMIC;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;

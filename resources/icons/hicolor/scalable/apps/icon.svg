@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Outer COSMIC squircle background: lush botanical nettle forest green -->
+    <linearGradient id="bgGrad" x1="14" y1="10" x2="114" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4d7c0f"/>
+      <stop offset="46%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+
+    <!-- Warm sunlit lime-emerald radial glow in upper-left -->
+    <radialGradient id="tileGlow" cx="26%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#d9f99d" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#4ade80" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#166534" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle top-left bevel rim highlight matching Peppermint's COSMIC squircle -->
+    <linearGradient id="rimLight" x1="16" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9f99d" stop-opacity="0.78"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#022c22" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <!-- Frosted inner viewfinder glass panel -->
+    <linearGradient id="glassGrad" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#052e16" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Unified botanical nettle leaf fill (luminous lime-cream to rich emerald) -->
+    <linearGradient id="leafFill" x1="34" y1="26" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7fee7"/>
+      <stop offset="42%" stop-color="#bef264"/>
+      <stop offset="82%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+
+    <!-- Gentle fold shadow on right half of leaf (seamless, clipped to leaf shape) -->
+    <linearGradient id="leafFold" x1="60" y1="44" x2="90" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065f46" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#064e3b" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Jewel crimson Record orb (harmonized with Peppermint's ruby accent) -->
+    <radialGradient id="recOrb" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="45%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </radialGradient>
+
+    <!-- Soft drop shadows -->
+    <filter id="leafShadow" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.6" flood-color="#022c22" flood-opacity="0.48"/>
+    </filter>
+    <filter id="recShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#4c0519" flood-opacity="0.52"/>
+    </filter>
+
+    <clipPath id="tileClip">
+      <rect x="10" y="10" width="108" height="108" rx="26"/>
+    </clipPath>
+
+    <!-- Organic ovate-cordate serrated nettle leaf silhouette (upward-curving saw teeth + pointed tip + heart base) -->
+    <path
+      id="nettleLeaf"
+      d="M 62 24
+         C 58.5 30, 56 34, 52.5 36.5
+         Q 52.5 40.5, 54 42.5
+         C 49.5 44, 46 46.5, 42.5 49.5
+         Q 43.5 54, 46 56.5
+         C 41.5 58.5, 38.5 62, 37.5 66.5
+         Q 40.5 70.5, 44 71.5
+         C 42 75.5, 43.5 80.5, 48.5 83
+         C 53 85.5, 58 84, 62 80.5
+         C 66 84, 71 85.5, 75.5 83
+         C 80.5 80.5, 82 75.5, 80 71.5
+         Q 83.5 70.5, 86.5 66.5
+         C 85.5 62, 82.5 58.5, 78 56.5
+         Q 80.5 54, 81.5 49.5
+         C 78 46.5, 74.5 44, 70 42.5
+         Q 71.5 40.5, 71.5 36.5
+         C 68 34, 65.5 30, 62 24 Z"
+    />
+
+    <clipPath id="leafClip">
+      <use href="#nettleLeaf"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle outer bottom depth shadow -->
+  <rect x="11" y="13" width="106" height="106" rx="26" fill="#022c22" opacity="0.30"/>
+
+  <!-- Main COSMIC squircle tile -->
+  <g clip-path="url(#tileClip)">
+    <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#bgGrad)"/>
+    <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#tileGlow)"/>
+
+    <!-- Subtle frosted inner viewfinder card -->
+    <rect x="24" y="24" width="80" height="80" rx="16" fill="url(#glassGrad)" stroke="#ecfccb" stroke-opacity="0.18" stroke-width="1"/>
+  </g>
+  <rect x="10.75" y="10.75" width="106.5" height="106.5" rx="25.25" fill="none" stroke="url(#rimLight)" stroke-width="1.5"/>
+
+  <!-- Crisp rounded viewfinder crop brackets -->
+  <g stroke="#ecfccb" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.88">
+    <path d="M 24 41 L 24 31 Q 24 24 31 24 L 41 24"/>
+    <path d="M 87 24 L 97 24 Q 104 24 104 31 L 104 41"/>
+    <path d="M 24 87 L 24 97 Q 24 104 31 104 L 41 104"/>
+    <path d="M 87 104 L 97 104 Q 104 104 104 97 L 104 87"/>
+  </g>
+
+  <!-- Sculpted serrated Nettle leaf (rotated subtly for natural botanical grace) -->
+  <g filter="url(#leafShadow)" transform="translate(-2, 1) rotate(-18 62 58)">
+    <!-- Curved stem tucked cleanly below heart base (never touches timeline bar) -->
+    <path
+      d="M 62 79 Q 61.5 85.5 58.5 90"
+      stroke="#d9f99d"
+      stroke-width="3.0"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Seamless unified leaf blade -->
+    <use href="#nettleLeaf" fill="url(#leafFill)"/>
+
+    <!-- Subtle right-half fold depth clipped cleanly to leaf -->
+    <g clip-path="url(#leafClip)">
+      <rect x="62" y="20" width="32" height="72" fill="url(#leafFold)"/>
+    </g>
+
+    <!-- Delicate botanical midrib and gracefully curved lateral veins -->
+    <path
+      d="M 62 33 L 62 80"
+      stroke="#14532d"
+      stroke-opacity="0.52"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <g stroke="#14532d" stroke-opacity="0.32" stroke-width="1.45" stroke-linecap="round" fill="none">
+      <path d="M 62 47 Q 55.5 44.5 51 40"/>
+      <path d="M 62 47 Q 68.5 44.5 73 40"/>
+      <path d="M 62 59 Q 53 56.5 46.5 51"/>
+      <path d="M 62 59 Q 71 56.5 77.5 51"/>
+      <path d="M 62 71 Q 53.5 69.5 46 65"/>
+      <path d="M 62 71 Q 70.5 69.5 78 65"/>
+    </g>
+
+    <!-- Crisp luminous leaf rim highlight -->
+    <use
+      href="#nettleLeaf"
+      fill="none"
+      stroke="#ffffff"
+      stroke-opacity="0.55"
+      stroke-width="1.15"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Subtle timeline clip-bar motif along bottom of viewfinder -->
+  <g opacity="0.88">
+    <rect x="37" y="94.5" width="25" height="4.2" rx="2.1" fill="#ecfccb"/>
+    <rect x="65.5" y="94.5" width="16.5" height="4.2" rx="2.1" fill="#86efac"/>
+    <rect x="85.5" y="94.5" width="6.5" height="4.2" rx="2.1" fill="#f43f5e"/>
+  </g>
+
+  <!-- Glowing crimson REC orb perched cleanly in top-right of viewfinder -->
+  <g filter="url(#recShadow)">
+    <circle cx="88" cy="40" r="11.5" fill="#052e16" fill-opacity="0.72"/>
+    <circle cx="88" cy="40" r="9.2" fill="url(#recOrb)" stroke="#ffe4e6" stroke-opacity="0.78" stroke-width="1.2"/>
+    <circle cx="84.8" cy="36.8" r="2.6" fill="#ffffff" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+app-title = Nettle
+app-comment = Frosted native COSMIC screen recorder and visual timeline editor
+app-keywords = screen;recorder;video;editor;timeline;wayland;pipewire;cosmic;
+file = File
+edit-menu = Edit
+view = View
+open-video = Open Video…
+export-video = Export Video…
+settings = Settings…
+about = About
+record-mode = Record
+edit-mode = Edit
+undo = Undo
+redo = Redo

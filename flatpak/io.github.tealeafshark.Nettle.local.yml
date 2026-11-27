@@ -1,0 +1,52 @@
+# Local offline Flatpak manifest for building & installing Nettle directly from this repo.
+# Run `./flatpak/build-local.sh` to vendor Cargo dependencies and build/install locally.
+
+id: io.github.tealeafshark.Nettle
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: nettle
+
+finish-args:
+  # Wayland-native display + X11 fallback
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # GPU acceleration for WGPU / Iced rendering
+  - --device=dri
+  # PipeWire / PulseAudio audio capture & preview playback
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  # Read/write ~/Videos/Nettle for recordings & exports
+  - --filesystem=xdg-videos:rw
+  # Live COSMIC desktop theme, accent color, and frosted-window sync
+  - --filesystem=xdg-config/cosmic:create
+  - --talk-name=com.system76.CosmicSettingsDaemon
+  # Single-instance D-Bus activation
+  - --own-name=io.github.tealeafshark.Nettle
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/nettle/cargo
+
+modules:
+  - name: nettle
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --config flatpak/vendor-config.toml
+      - install -Dm0755 target/release/nettle /app/bin/nettle
+      - install -Dm0644 target/xdgen/app.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm0644 target/xdgen/app.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm0644 resources/icons/hicolor/scalable/apps/icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - target
+          - .git
+          - flatpak/build-dir
+          - flatpak/repo
+          - flatpak/*.flatpak

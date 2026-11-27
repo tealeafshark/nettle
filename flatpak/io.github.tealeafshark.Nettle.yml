@@ -1,0 +1,54 @@
+# Flathub / COSMIC Store Flatpak manifest for Nettle
+#
+# Before submitting to Flathub (https://github.com/flathub/flathub -> `new-pr` branch):
+# 1. Generate `cargo-sources.json` using flatpak-builder-tools:
+#      python3 flatpak-cargo-generator.py Cargo.lock -o flatpak/cargo-sources.json
+# 2. Fill in the exact 40-char commit SHA for tag `v0.1.0` below.
+
+id: io.github.tealeafshark.Nettle
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: nettle
+
+finish-args:
+  # Wayland-native display + X11 fallback
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # GPU acceleration for WGPU / Iced rendering
+  - --device=dri
+  # PipeWire / PulseAudio audio capture & preview playback
+  - --socket=pulseaudio
+  - --filesystem=xdg-run/pipewire-0
+  # Read/write ~/Videos/Nettle for recordings & exports
+  - --filesystem=xdg-videos:rw
+  # Live COSMIC desktop theme, accent color, and frosted-window sync
+  - --filesystem=xdg-config/cosmic:create
+  - --talk-name=com.system76.CosmicSettingsDaemon
+  # Single-instance D-Bus activation
+  - --own-name=io.github.tealeafshark.Nettle
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/nettle/cargo
+
+modules:
+  - name: nettle
+    buildsystem: simple
+    build-commands:
+      - cargo --offline fetch --manifest-path Cargo.toml --verbose
+      - cargo --offline build --release --verbose
+      - install -Dm0755 target/release/nettle /app/bin/nettle
+      - install -Dm0644 target/xdgen/app.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm0644 target/xdgen/app.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm0644 resources/icons/hicolor/scalable/apps/icon.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+    sources:
+      - type: git
+        url: https://github.com/tealeafshark/nettle.git
+        tag: v0.1.0
+        commit: REPLACE_WITH_V0_1_0_SHA
+      - cargo-sources.json
